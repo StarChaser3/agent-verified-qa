@@ -1,0 +1,16 @@
+# One model per role. Point these at whatever you have access to.
+# The idea: cheap/fast model for the high-volume worker role,
+# stronger model for refutation, where mistakes are expensive.
+
+planner:
+  model: claude-sonnet-5-5
+  temperature: 0.2
+
+worker:
+  model: claude-haiku-5-5      # high volume, keep it cheap
+  temperature: 0.0
+
+refuter:
+  model: claude-sonnet-5-5     # the role that must not be sloppy
+  temperature: 0.0
+  count: 2                     # candidates must survive this many independent refuters

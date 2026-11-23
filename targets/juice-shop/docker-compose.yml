@@ -1,0 +1,7 @@
+# Disposable target. Local only. Tear down with `docker compose down` when done.
+services:
+  juice-shop:
+    image: bkimminich/juice-shop:latest
+    ports:
+      - "127.0.0.1:3000:3000"   # bound to localhost on purpose — not exposed to the network
+    restart: "no"
